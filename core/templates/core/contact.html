@@ -1,18 +1,20 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}Contacto - Juan Zambrano{% endblock %}
+{% block title %}Contacto - {{ persona.nombres }} {{ persona.apellidos }}{% endblock %}
 {% block background %}{% static 'core/img/contact-bg.jpg' %}{% endblock %}
 {% block title_header %}Contacto{% endblock %}
 {% block subtitle_header %}¿Dónde encontrarme?{% endblock %}
 
 {% block content %}
     <div class="text-center">
-        <p>Si quieres escribirme, aquí tienes mis medios directos:</p>
-        <ul style="list-style: none; padding: 0;">
-            <li><b>Email:</b> <a href="mailto:jzambrano9974@utm.edu.ec">jzambrano9974@utm.edu.ec</a></li>
-            <li><b>Ubicación:</b> Portoviejo, Manabí</li>
-            <li> <b>GitHub:</b> jzambrano9974-commits</li>
+        <p>Mis contactos:</p>
+        <br>
+        <ul style="list-style: none; padding: 0; font-size: 1.1em;">
+            <li class="mb-2"><b>Email:</b> <a href="mailto:{{ persona.correo_electronico }}">{{ persona.correo_electronico }}</a></li>
+            <li class="mb-2"><b>Ubicación:</b> {{ persona.direccion }}</li>
+            <li class="mb-2"><b>Teléfono:</b> {{ persona.telefono }}</li>
+            <li class="mb-2"><b>GitHub:</b> <a href="https://github.com/jzambrano9974-commits" target="_blank">jzambrano9974-commits</a></li>
         </ul>
     </div>
 {% endblock %}

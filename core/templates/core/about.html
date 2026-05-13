@@ -1,10 +1,10 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}Biografía - JUAN REINALDO ZAMBRANO PATIÑO{% endblock %}
+{% block title %}Biografía - {{ persona.nombres }} {{ persona.apellidos }}{% endblock %}
 {% block background %}{% static 'core/img/about-bg.jpg' %}{% endblock %}
 {% block title_header %}Sobre Mí{% endblock %}
-{% block subtitle_header %}Estudiante, Programador y Deportista{% endblock %}
+{% block subtitle_header %}{{ persona.dedicacion }}{% endblock %}
 
 {% block content %}
     <div class="row">
@@ -12,9 +12,7 @@
             <img src="{% static 'core/img/avatar.jpg' %}" class="img-fluid rounded-circle mb-4" alt="Avatar">
         </div>
         <div class="col-md-8">
-            <p>Hola!, Soy JUAN REINALDO ZAMBRANO PATIÑO, tengo 20 años y soy un apasionado por la informática nacido en la provincia de Manabí. Actualmente divido mi tiempo entre la programación y jugar básquet en mi tiempo libre.</p>
-            <p>En el ámbito técnico, disfruto trabajar con <b>Python y Java.</b></p>
-            <p>Cuando no estoy estudiando, paso en la cancha jugando con amigos.</p>
+            <p>{{ persona.biografia|linebreaksbr }}</p>
         </div>
     </div>
 {% endblock %}

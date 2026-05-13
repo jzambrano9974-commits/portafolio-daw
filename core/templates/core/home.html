@@ -3,5 +3,6 @@
 {% block content %}
     <h2>Portada</h2>
     <p>Proyecto Django/Desarrollo de Aplicaciones Web.</p>
-    <p>Hola, soy Juan Zambrano de sexto semestre en la carrera de TIC.</p>
+    <p>Hola, soy {{ persona.nombres }} {{ persona.apellidos }}.</p>
+    <p>{{ persona.titulo_academico }} - {{ persona.dedicacion }}</p>
 {% endblock %}

@@ -1,10 +1,12 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}Proyectos - JUAN REINALDO ZAMBRANO PATIÑO{% endblock %}
+{% block title %}Proyectos - {{ persona.nombres }} {{ persona.apellidos }}{% endblock %}
 {% block background %}{% static 'core/img/portfolio-bg.jpg' %}{% endblock %}
 {% block title_header %}Mis Proyectos{% endblock %}
-{% block subtitle_header %}TI, Software, Hardware{% endblock %}
+
+{% block subtitle_header %}{{ persona.dedicacion }}{% endblock %}
+
 {% block content %}
     <style>
         .enlace-proyecto {
@@ -17,8 +19,8 @@
         }
     </style>
 
-    <!-- container-fluid y px-5 fuerzan a que ocupe todo el ancho con un margen prudente a los lados -->
     <div class="container-fluid px-md-5" style="width: 100%; max-width: none;">
+
         {% for p in proyectos %}
         <div class="row mb-5 align-items-center">
 
@@ -28,7 +30,6 @@
                 {% endif %}
             </div>
 
-            <!-- ps-lg-5 le da una separación elegante entre la imagen y el texto -->
             <div class="col-md-6 col-lg-7 ps-lg-5">
                 <h2 class="text-dark">{{ p.titulo }}</h2>
                 <p>{{ p.descripcion }}</p>
